@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 2: Estructura básica del DIV</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-left: 4px solid #74b9ff;
+            background: #f0f8ff;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .exercise {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .demo {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .code {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .code-highlight {
+            background: #ffeaa7;
+            color: #2d3436;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        /* Ejemplos visuales de estructura */
+        .estructura-visual {
+            border: 2px solid #74b9ff;
+            padding: 15px;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .etiqueta-apertura {
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background: #74b9ff;
+            color: white;
+            padding: 2px 8px;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        
+        .etiqueta-cierre {
+            position: absolute;
+            bottom: -12px;
+            right: 10px;
+            background: #0984e3;
+            color: white;
+            padding: 2px 8px;
+            font-size: 12px;
+            border-radius: 3px;
+        }
+        
+        .anidamiento-nivel-1 {
+            background: #ddd6fe;
+            border: 2px solid #8b5cf6;
+            padding: 15px;
+            margin: 10px;
+        }
+        
+        .anidamiento-nivel-2 {
+            background: #fce7f3;
+            border: 2px solid #ec4899;
+            padding: 10px;
+            margin: 10px;
+        }
+        
+        .anidamiento-nivel-3 {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 8px;
+            margin: 8px;
+        }
+        
+        .ejercicio-area {
+            border: 2px dashed #74b9ff;
+            padding: 20px;
+            margin: 15px 0;
+            min-height: 120px;
+            background: #f8fbff;
+        }
+        
+        .sintaxis-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .sintaxis-tabla th, .sintaxis-tabla td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .sintaxis-tabla th {
+            background: #74b9ff;
+            color: white;
+        }
+        
+        .sintaxis-tabla tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .interactive-btn {
+            background: #e17055;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📐 Módulo 2: Estructura básica del DIV</h1>
+            <p>Dominando la anatomía del elemento DIV</p>
+        </div>
+
+        <div class="section">
+            <h2>🏗️ Anatomía de un DIV</h2>
+            <p>Todo elemento DIV tiene una <strong>estructura fundamental</strong> que debemos comprender perfectamente:</p>
+            
+            <div class="estructura-visual">
+                <div class="etiqueta-apertura">&lt;div&gt;</div>
+                <div class="etiqueta-cierre">&lt;/div&gt;</div>
+                <div style="text-align: center; padding: 20px; background: rgba(116, 185, 255, 0.1);">
+                    <strong>CONTENIDO DEL DIV</strong><br>
+                    <small>Aquí va el texto, elementos HTML, otros DIVs, etc.</small>
+                </div>
+            </div>
+
+            <table class="sintaxis-tabla">
+                <thead>
+                    <tr>
+                        <th>Componente</th>
+                        <th>Descripción</th>
+                        <th>Obligatorio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;div&gt;</code></td>
+                        <td>Etiqueta de apertura</td>
+                        <td>✅ Sí</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;/div&gt;</code></td>
+                        <td>Etiqueta de cierre</td>
+                        <td>✅ Sí</td>
+                    </tr>
+                    <tr>
+                        <td>Contenido</td>
+                        <td>Lo que va entre las etiquetas</td>
+                        <td>❌ No (puede estar vacío)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>📝 Etiquetas de apertura y cierre</h2>
+            
+            <div class="demo">
+                <h4>✅ Correcto:</h4>
+                <div class="code">
+&lt;div&gt;Contenido aquí&lt;/div&gt;
+
+&lt;div&gt;
+    Contenido en múltiples líneas
+    puede incluir otros elementos
+&lt;/div&gt;</div>
+            </div>
+            
+            <div class="warning">
+                <h4>❌ Incorrecto:</h4>
+                <div class="code">
+&lt;div&gt;Falta la etiqueta de cierre
+
+&lt;/div&gt;Falta la etiqueta de apertura
+
+&lt;div&gt;Mal anidado&lt;/span&gt;</div>
+                <p><strong>Importante:</strong> Siempre debes cerrar los DIVs en el orden correcto. HTML es estricto con esto.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📦 Contenido dentro del DIV</h2>
+            <p>Un DIV puede contener <strong>cualquier tipo de contenido HTML</strong>:</p>
+            
+            <div class="demo">
+                <h4>1. Solo texto:</h4>
+                <div class="code">
+&lt;div&gt;Este es un texto simple&lt;/div&gt;</div>
+                
+                <h4>2. Texto con elementos HTML:</h4>
+                <div class="code">
+&lt;div&gt;
+    &lt;h2&gt;Título dentro del DIV&lt;/h2&gt;
+    &lt;p&gt;Un párrafo con &lt;strong&gt;texto en negrita&lt;/strong&gt;&lt;/p&gt;
+    &lt;a href="#"&gt;Un enlace&lt;/a&gt;
+&lt;/div&gt;</div>
+                
+                <h4>3. Otros DIVs (anidamiento):</h4>
+                <div class="code">
+&lt;div&gt;
+    &lt;div&gt;DIV hijo 1&lt;/div&gt;
+    &lt;div&gt;DIV hijo 2&lt;/div&gt;
+&lt;/div&gt;</div>
+                
+                <h4>4. DIV vacío:</h4>
+                <div class="code">
+&lt;div&gt;&lt;/div&gt;  &lt;!-- Útil para decoración o efectos CSS --&gt;</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🪆 Anidamiento de DIVs</h2>
+            <p>El <strong>anidamiento</strong> significa colocar DIVs dentro de otros DIVs. Es fundamental para crear estructuras complejas.</p>
+            
+            <div class="demo">
+                <h4>Visualización del anidamiento:</h4>
+                <div class="anidamiento-nivel-1">
+                    <strong>DIV Nivel 1 (Abuelo)</strong>
+                    <div class="anidamiento-nivel-2">
+                        <strong>DIV Nivel 2 (Padre)</strong>
+                        <div class="anidamiento-nivel-3">
+                            <strong>DIV Nivel 3 (Hijo)</strong>
+                        </div>
+                    </div>
+                    <div class="anidamiento-nivel-2">
+                        <strong>DIV Nivel 2 (Tío)</strong>
+                    </div>
+                </div>
+                
+                <h4>Código correspondiente:</h4>
+                <div class="code">
+&lt;div class="nivel-1"&gt;
+    DIV Nivel 1 (Abuelo)
+    &lt;div class="nivel-2"&gt;
+        DIV Nivel 2 (Padre)
+        &lt;div class="nivel-3"&gt;
+            DIV Nivel 3 (Hijo)
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="nivel-2"&gt;
+        DIV Nivel 2 (Tío)
+    &lt;/div&gt;
+&lt;/div&gt;</div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h3>🏋️ Ejercicio 1: Identificar la estructura</h3>
+            <p><strong>Objetivo:</strong> Reconocer las partes de un DIV correctamente estructurado.</p>
+            
+            <div class="code">
+&lt;div&gt;
+    &lt;h1&gt;Mi página web&lt;/h1&gt;
+    &lt;p&gt;Bienvenido a mi sitio&lt;/p&gt;
+&lt;/div&gt;</div>
+            
+            <div class="ejercicio-area">
+                <p><strong>Pregunta:</strong> Identifica en el código anterior:</p>
+                <ol>
+                    <li>La etiqueta de apertura</li>
+                    <li>La etiqueta de cierre</li>
+                    <li>El contenido del DIV</li>
+                </ol>
+                
+                <button class="interactive-btn" onclick="mostrarRespuesta1()">Ver Respuesta</button>
+                
+                <div id="respuesta1" class="hidden">
+                    <p><strong>Respuestas:</strong></p>
+                    <ol>
+                        <li><span class="code-highlight">&lt;div&gt;</span> ← Etiqueta de apertura</li>
+                        <li><span class="code-highlight">&lt;/div&gt;</span> ← Etiqueta de cierre</li>
+                        <li>El contenido incluye:
+                            <ul>
+                                <li><code>&lt;h1&gt;Mi página web&lt;/h1&gt;</code></li>
+                                <li><code>&lt;p&gt;Bienvenido a mi sitio&lt;/p&gt;</code></li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h3>🏋️ Ejercicio 2: Crear estructura anidada</h3>
+            <p><strong>Objetivo:</strong> Practicar el anidamiento de DIVs.</p>
+            <p><strong>Instrucciones:</strong> Crea una estructura de DIVs que represente:</p>
+            <ul>
+                <li>Un DIV principal llamado "casa"</li>
+                <li>Dentro, dos DIVs: "planta-alta" y "planta-baja"</li>
+                <li>Dentro de "planta-alta": dos DIVs "dormitorio" y "baño"</li>
+                <li>Dentro de "planta-baja": "sala" y "cocina"</li>
+            </ul>
+            
+            <div class="ejercicio-area">
+                <button class="interactive-btn" onclick="mostrarRespuesta2()">Ver Solución</button>
+                
+                <div id="respuesta2" class="hidden">
+                    <div class="code">
+&lt;div class="casa"&gt;
+    Casa
+    &lt;div class="planta-alta"&gt;
+        Planta Alta
+        &lt;div class="dormitorio"&gt;Dormitorio&lt;/div&gt;
+        &lt;div class="baño"&gt;Baño&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="planta-baja"&gt;
+        Planta Baja
+        &lt;div class="sala"&gt;Sala&lt;/div&gt;
+        &lt;div class="cocina"&gt;Cocina&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h3>🏋️ Ejercicio 3: Encontrar el error</h3>
+            <p><strong>Objetivo:</strong> Identificar errores comunes en la estructura de DIVs.</p>
+            <p><strong>Instrucciones:</strong> ¿Qué está mal en este código?</p>
+            
+            <div class="code">
+&lt;div&gt;
+    &lt;div&gt;Primer DIV
+    &lt;div&gt;Segundo DIV&lt;/div&gt;
+    &lt;/div&gt;
+    Tercer DIV
+&lt;/div&gt;</div>
+            
+            <div class="ejercicio-area">
+                <button class="interactive-btn" onclick="mostrarRespuesta3()">Ver Diagnóstico</button>
+                
+                <div id="respuesta3" class="hidden">
+                    <p><strong>Error encontrado:</strong></p>
+                    <p>Al "Primer DIV" le falta la etiqueta de cierre <code>&lt;/div&gt;</code>.</p>
+                    
+                    <p><strong>Código corregido:</strong></p>
+                    <div class="code">
+&lt;div&gt;
+    &lt;div&gt;Primer DIV&lt;/div&gt;  &lt;!-- ← Agregamos el cierre --&gt;
+    &lt;div&gt;Segundo DIV&lt;/div&gt;
+    Tercer DIV
+&lt;/div&gt;</div>
+                    
+                    <p><strong>Regla importante:</strong> Cada etiqueta de apertura <code>&lt;div&gt;</code> DEBE tener su correspondiente etiqueta de cierre <code>&lt;/div&gt;</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h3>🏋️ Ejercicio 4: DIV vacío vs DIV con contenido</h3>
+            <p><strong>Objetivo:</strong> Entender cuándo usar DIVs vacíos.</p>
+            
+            <div class="ejercicio-area">
+                <p><strong>¿Cuáles de estos DIVs son válidos?</strong></p>
+                <div class="code">
+1. &lt;div&gt;&lt;/div&gt;
+2. &lt;div&gt;Hola mundo&lt;/div&gt;
+3. &lt;div&gt;
+   &lt;/div&gt;
+4. &lt;div&gt;&lt;p&gt;Párrafo&lt;/p&gt;&lt;/div&gt;</div>
+                
+                <button class="interactive-btn" onclick="mostrarRespuesta4()">Ver Respuesta</button>
+                
+                <div id="respuesta4" class="hidden">
+                    <p><strong>Todos son válidos:</strong></p>
+                    <ol>
+                        <li><code>&lt;div&gt;&lt;/div&gt;</code> - DIV vacío (útil para efectos CSS)</li>
+                        <li><code>&lt;div&gt;Hola mundo&lt;/div&gt;</code> - DIV con texto</li>
+                        <li><code>&lt;div&gt;   &lt;/div&gt;</code> - DIV con espacios (técnicamente vacío)</li>
+                        <li><code>&lt;div&gt;&lt;p&gt;Párrafo&lt;/p&gt;&lt;/div&gt;</code> - DIV con elemento HTML</li>
+                    </ol>
+                    <p><strong>Nota:</strong> Los DIVs vacíos son útiles para decoración, separadores, o elementos que serán llenados con JavaScript.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💡 Mejores prácticas</h2>
+            <ul>
+                <li><strong>Siempre cierra tus DIVs</strong> en el orden correcto</li>
+                <li><strong>Usa indentación</strong> para hacer el código más legible</li>
+                <li><strong>No anides demasiado profundo</strong> (máximo 5-6 niveles)</li>
+                <li><strong>Da nombres descriptivos</strong> a tus clases e IDs</li>
+                <li><strong>DIVs vacíos</strong> son válidos, pero úsalos con propósito</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>📝 Resumen del Módulo 2</h2>
+            <ul>
+                <li>Todo DIV tiene <strong>etiqueta de apertura y cierre obligatorias</strong></li>
+                <li>El contenido puede ser <strong>texto, elementos HTML u otros DIVs</strong></li>
+                <li>El <strong>anidamiento</strong> permite crear estructuras jerárquicas</li>
+                <li>Los <strong>DIVs vacíos</strong> son válidos y útiles para decoración</li>
+                <li>La <strong>correcta estructura</strong> es fundamental para el CSS y JavaScript</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevModule()">← Módulo 1: Introducción</button>
+            <button class="btn" onclick="nextModule()">Módulo 3: Atributos fundamentales →</button>
+        </div>
+    </div>
+
+    <script>
+        function mostrarRespuesta1() {
+            document.getElementById('respuesta1').classList.toggle('hidden');
+        }
+        
+        function mostrarRespuesta2() {
+            document.getElementById('respuesta2').classList.toggle('hidden');
+        }
+        
+        function mostrarRespuesta3() {
+            document.getElementById('respuesta3').classList.toggle('hidden');
+        }
+        
+        function mostrarRespuesta4() {
+            document.getElementById('respuesta4').classList.toggle('hidden');
+        }
+        
+        function prevModule() {
+            alert("Regresando al Módulo 1: Introducción al elemento DIV");
+            window.location.href = "modulo1_div.html";
+        }
+        
+        function nextModule() {
+            alert("¡Excelente progreso! En el Módulo 3 aprenderemos sobre los atributos fundamentales: id, class, style y más.");
+            window.location.href = "modulo3_div.html";
+        }
+    </script>
+</body>
+</html>

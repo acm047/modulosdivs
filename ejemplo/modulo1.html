@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1: Introducción al elemento DIV</title>
+    <link rel="stylesheet" href="style/style.css">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Módulo 1: Introducción al elemento DIV</h1>
+            <p>Fundamentos del elemento más versátil de HTML</p>
+        </div>
+
+        <div class="section">
+            <h2>🎯 ¿Qué es el elemento &lt;div&gt;?</h2>
+            <p>El elemento <strong>&lt;div&gt;</strong> (división) es un contenedor genérico de HTML que se utiliza para agrupar otros elementos y aplicar estilos o comportamientos específicos. Es como una "caja" invisible que puede contener cualquier tipo de contenido.</p>
+            
+            <h3>Características principales:</h3>
+            <ul>
+                <li>Es un <strong>elemento de bloque</strong> (ocupa toda la anchura disponible)</li>
+                <li>No tiene significado semántico por sí mismo</li>
+                <li>Es completamente personalizable con CSS</li>
+                <li>Puede contener cualquier otro elemento HTML</li>
+            </ul>
+            
+            <div class="demo">
+                <h4>Ejemplo visual:</h4>
+                <div class="div-ejemplo">Este es un DIV básico</div>
+                <p>Como puedes ver, el DIV ocupa toda la anchura disponible y se comporta como un bloque.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔍 Diferencia entre elementos de bloque y en línea</h2>
+            
+            <div class="demo">
+                <h4>Elemento de bloque (DIV):</h4>
+                <div class="div-bloque">DIV 1</div>
+                <div class="div-bloque">DIV 2</div>
+                <div class="div-bloque">DIV 3</div>
+                <p>Los DIVs se apilan verticalmente, cada uno en su propia línea.</p>
+                
+                <h4>Elemento en línea (SPAN):</h4>
+                <span class="span-linea">SPAN 1</span>
+                <span class="span-linea">SPAN 2</span>
+                <span class="span-linea">SPAN 3</span>
+                <p>Los SPAN se colocan uno al lado del otro en la misma línea.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💻 Sintaxis básica del DIV</h2>
+            <div class="code">
+&lt;div&gt;
+    Contenido del div
+&lt;/div&gt;
+
+&lt;!-- DIV con atributos --&gt;
+&lt;div id="mi-div" class="contenedor"&gt;
+    Contenido con identificación
+&lt;/div&gt;
+
+&lt;!-- DIV anidado --&gt;
+&lt;div class="exterior"&gt;
+    &lt;div class="interior"&gt;
+        Contenido anidado
+    &lt;/div&gt;
+&lt;/div&gt;
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h3>🏋️ Ejercicio 1: Crear tu primer DIV</h3>
+            <p><strong>Objetivo:</strong> Crear un DIV simple con contenido de texto.</p>
+            <p><strong>Instrucciones:</strong> En el área de abajo, escribe el código HTML para crear un DIV que contenga el texto "¡Mi primer DIV!"</p>
+            
+            <div class="ejercicio-area" id="ejercicio1">
+                <!-- El estudiante debe escribir aquí el código mentalmente -->
+                <p><em>Área para practicar (imagina que escribes aquí tu código)</em></p>
+                <p><strong>Respuesta esperada:</strong></p>
+                <div class="code">
+&lt;div&gt;¡Mi primer DIV!&lt;/div&gt;
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h3>🏋️ Ejercicio 2: DIVs anidados</h3>
+            <p><strong>Objetivo:</strong> Comprender cómo se anidan los DIVs.</p>
+            <p><strong>Instrucciones:</strong> Crear un DIV "padre" que contenga dos DIVs "hijos" con textos diferentes.</p>
+            
+            <div class="ejercicio-area" id="ejercicio2">
+                <p><strong>Ejemplo de resultado:</strong></p>
+                <div style="border: 2px solid #667eea; padding: 15px; background: #f0f4ff;">
+                    <p>DIV Padre</p>
+                    <div style="background: #ffeaa7; padding: 10px; margin: 5px;">DIV Hijo 1</div>
+                    <div style="background: #fab1a0; padding: 10px; margin: 5px;">DIV Hijo 2</div>
+                </div>
+                
+                <p><strong>Código esperado:</strong></p>
+                <div class="code">
+&lt;div&gt;
+    DIV Padre
+    &lt;div&gt;DIV Hijo 1&lt;/div&gt;
+    &lt;div&gt;DIV Hijo 2&lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise">
+            <h3>🏋️ Ejercicio 3: Identificar la diferencia</h3>
+            <p><strong>Objetivo:</strong> Observar la diferencia entre elementos de bloque y en línea.</p>
+            <p><strong>Pregunta:</strong> ¿Por qué los DIVs se apilan verticalmente mientras que los SPANs se colocan horizontalmente?</p>
+            
+            <div class="ejercicio-area">
+                <p><strong>Respuesta:</strong></p>
+                <p>Los DIVs son <strong>elementos de bloque</strong>, lo que significa que:</p>
+                <ul>
+                    <li>Ocupan toda la anchura disponible de su contenedor</li>
+                    <li>Siempre empiezan en una nueva línea</li>
+                    <li>Crean un salto de línea después de ellos</li>
+                </ul>
+                <p>Los SPANs son <strong>elementos en línea</strong>, lo que significa que:</p>
+                <ul>
+                    <li>Solo ocupan el espacio necesario para su contenido</li>
+                    <li>Se colocan en la misma línea que otros elementos en línea</li>
+                    <li>No crean saltos de línea</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📝 Resumen del Módulo 1</h2>
+            <ul>
+                <li>El <strong>&lt;div&gt;</strong> es un contenedor genérico de HTML</li>
+                <li>Es un <strong>elemento de bloque</strong> que ocupa toda la anchura disponible</li>
+                <li>Se utiliza para <strong>agrupar y estructurar</strong> contenido</li>
+                <li>Puede <strong>contener cualquier otro elemento</strong> HTML</li>
+                <li>Es la base para crear <strong>layouts y diseños</strong> complejos</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn" disabled>← Módulo Anterior</button>
+            <button class="btn" onclick="nextModule()">Módulo 2: Estructura básica del DIV →</button>
+        </div>
+    </div>
+
+    <script>
+        function nextModule() {
+            alert("¡Perfecto! Has completado el Módulo 1. En el siguiente módulo aprenderemos sobre la estructura básica del DIV y sus atributos fundamentales.");
+            window.location.href = "modulo2_div.html";
+        }
+    </script>
+</body>
+</html>
